@@ -362,14 +362,16 @@ pub(crate) mod testutil {
         }
     }
 
-    /// Create a temp dir named for the test; removed when the guard drops.
+    /// Create a temp dir with a normalized long path; removed when the guard drops.
+    /// Windows runners may provide an 8.3 alias in TEMP, while production reports
+    /// resolved paths, so fixtures must use the same path spelling.
     pub(crate) fn temp_dir(label: &str) -> TempDir {
         static SEQ: AtomicU32 = AtomicU32::new(0);
         let n = SEQ.fetch_add(1, Ordering::Relaxed);
         let path =
             std::env::temp_dir().join(format!("dcsctl-test-{label}-{}-{n}", std::process::id()));
         std::fs::create_dir_all(&path).expect("create temp dir");
-        TempDir(path)
+        TempDir(crate::capture::resolve_py(&path))
     }
 
     /// Golden strings produced by the Python modules on the same inputs.
@@ -384,7 +386,7 @@ mod tests {
 
     #[test]
     fn version_matches_public_release() {
-        assert_eq!(version(), "0.3.1");
+        assert_eq!(version(), "0.3.2");
     }
 
     #[test]

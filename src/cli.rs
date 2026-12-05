@@ -3068,7 +3068,7 @@ mod tests {
             "dcsctl wait-log: error: ambiguous option: --f could match --file, --from-end\r\n"
         ));
         let (code, out, _, _) = cli(&config, vec![], |_| {}, &["--version"]);
-        assert_eq!((code, out.as_str()), (0, "dcsctl 0.3.1\r\n"));
+        assert_eq!((code, out.as_str()), (0, "dcsctl 0.3.2\r\n"));
     }
 
     #[test]

@@ -1,7 +1,7 @@
 THIRD-PARTY DEPENDENCY NOTICES
 
 These dependencies retain their respective copyright and license notices.
-This inventory covers the resolved Windows dependencies for dcsctl 0.3.1.
+This inventory covers the resolved Windows dependencies for dcsctl 0.3.2.
 
 ========================================================================
 aho-corasick 1.1.5

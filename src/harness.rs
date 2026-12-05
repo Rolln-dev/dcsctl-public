@@ -1711,7 +1711,10 @@ mod tests {
                 safe_path(&tmp.0.join("link-parent"), "Config/autoexec.cfg").is_ok(),
                 "the profile's own parent is skipped"
             );
-            let above_parent = tmp.0.join("link/profile/sub");
+            let ancestor_link = tmp.0.join("ancestor-link");
+            std::os::windows::fs::symlink_dir(&target, &ancestor_link)
+                .expect("create directory symlink above the profile");
+            let above_parent = ancestor_link.join("profile/sub");
             fs::create_dir_all(&above_parent).expect("create above parent");
             assert_eq!(
                 safe_path(&above_parent, "Config/autoexec.cfg")

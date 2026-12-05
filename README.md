@@ -6,7 +6,7 @@ missions. Servers also support mission lists, player kicks and broadcast chat.
 The test harness adds log waits, client join/FLY, forced slots, screenshots, camera
 control, reversible file installs and scenarios.
 
-Version 0.3.1; available as Windows x64 release binaries or a Rust source build.
+Version 0.3.2; available as Windows x64 release binaries or a Rust source build.
 
 Two binaries from one Rust crate:
 
