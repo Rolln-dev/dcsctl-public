@@ -20,6 +20,21 @@ and a ticking DCS Lua environment; see the headless caveat below.
 
 Originally ported from Python; the maintained implementation is Rust.
 
+## Agent setup
+
+Give your agent this instruction:
+
+```text
+Read https://github.com/Rolln-dev/dcsctl-public/blob/main/AGENTS.md and follow it
+to install and configure dcsctl on my Windows DCS host. Reuse existing setup,
+preserve running sessions, and verify the CLI and hook connection. Report any
+remaining steps without exposing credentials.
+```
+
+[AGENTS.md](AGENTS.md) is the shared installation and operating guide. Agents
+that do not automatically load agent instruction files can read it explicitly.
+The CLI works without MCP; MCP setup is included as an optional path.
+
 ## Requirements
 
 - Windows and a stable Rust toolchain; `Cargo.toml` sets edition 2021. The
