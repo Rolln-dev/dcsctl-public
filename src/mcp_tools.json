@@ -1,0 +1,2042 @@
+[
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "List configured client/server profiles and the default; excludes tokens.",
+    "inputSchema": {
+      "properties": {},
+      "type": "object",
+      "title": "dcs_profilesArguments"
+    },
+    "name": "dcs_profiles",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_profilesDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "List all running DCS clients and servers on this host.",
+    "inputSchema": {
+      "properties": {},
+      "type": "object",
+      "title": "dcs_processesArguments"
+    },
+    "name": "dcs_processes",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_processesDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Query process and hook status. profile selects a configured name or the default.",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "type": "object",
+      "title": "dcs_statusArguments"
+    },
+    "name": "dcs_status",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_statusDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Check that the selected profile's installed DCS hook answers ping.",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "type": "object",
+      "title": "dcs_hook_pingArguments"
+    },
+    "name": "dcs_hook_ping",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_hook_pingDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Start the selected profile. Fails if already running; returns its new PID.",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "type": "object",
+      "title": "dcs_startArguments"
+    },
+    "name": "dcs_start",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_startDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Stop DCS and wait for exit. force skips graceful shutdown; timeout is positive seconds per wait.",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "force": {
+          "default": false,
+          "title": "Force",
+          "type": "boolean"
+        },
+        "timeout": {
+          "default": 45.0,
+          "title": "Timeout",
+          "type": "number"
+        }
+      },
+      "type": "object",
+      "title": "dcs_stopArguments"
+    },
+    "name": "dcs_stop",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_stopDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Stop then launch DCS. force skips graceful shutdown; timeout is positive seconds per wait.",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "force": {
+          "default": false,
+          "title": "Force",
+          "type": "boolean"
+        },
+        "timeout": {
+          "default": 45.0,
+          "title": "Timeout",
+          "type": "number"
+        }
+      },
+      "type": "object",
+      "title": "dcs_restartArguments"
+    },
+    "name": "dcs_restart",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_restartDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Pause the selected profile's running mission through its hook.",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "type": "object",
+      "title": "dcs_pauseArguments"
+    },
+    "name": "dcs_pause",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_pauseDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Resume the selected profile's paused mission through its hook.",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "type": "object",
+      "title": "dcs_resumeArguments"
+    },
+    "name": "dcs_resume",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_resumeDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "List players connected to the selected profile through its hook.",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "type": "object",
+      "title": "dcs_playersArguments"
+    },
+    "name": "dcs_players",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_playersDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Kick player_id with a reason message. Requires a server profile.",
+    "inputSchema": {
+      "properties": {
+        "player_id": {
+          "title": "Player Id",
+          "type": "integer"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "message": {
+          "default": "Kicked by dcsctl",
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "player_id"
+      ],
+      "type": "object",
+      "title": "dcs_kickArguments"
+    },
+    "name": "dcs_kick",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_kickDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Broadcast message to all players on the selected profile.",
+    "inputSchema": {
+      "properties": {
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "required": [
+        "message"
+      ],
+      "type": "object",
+      "title": "dcs_chatArguments"
+    },
+    "name": "dcs_chat",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_chatDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "List server missions live or from offline settings. Server profiles only.",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "type": "object",
+      "title": "dcs_mission_listArguments"
+    },
+    "name": "dcs_mission_list",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_mission_listDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Load a mission path. Clients need an existing .miz and try an in-place start, then relaunch; restart forces the relaunch. Servers switch live or edit settings and boot. timeout is positive seconds per wait.\n        ",
+    "inputSchema": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "restart": {
+          "default": false,
+          "title": "Restart",
+          "type": "boolean"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "timeout": {
+          "default": 45.0,
+          "title": "Timeout",
+          "type": "number"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object",
+      "title": "dcs_mission_loadArguments"
+    },
+    "name": "dcs_mission_load",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_mission_loadDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Run a one-based server mission index live or via settings and start/restart; timeout is seconds.",
+    "inputSchema": {
+      "properties": {
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "timeout": {
+          "default": 45.0,
+          "title": "Timeout",
+          "type": "number"
+        }
+      },
+      "required": [
+        "index"
+      ],
+      "type": "object",
+      "title": "dcs_mission_runArguments"
+    },
+    "name": "dcs_mission_run",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_mission_runDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Advance a server's mission live or via settings and start/restart; timeout is seconds.",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "timeout": {
+          "default": 45.0,
+          "title": "Timeout",
+          "type": "number"
+        }
+      },
+      "type": "object",
+      "title": "dcs_mission_nextArguments"
+    },
+    "name": "dcs_mission_next",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_mission_nextDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Append path to a server's mission list. Offline changes edit settings without starting DCS.",
+    "inputSchema": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object",
+      "title": "dcs_mission_addArguments"
+    },
+    "name": "dcs_mission_add",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_mission_addDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Remove a one-based server mission index. Offline changes edit settings without starting DCS.",
+    "inputSchema": {
+      "properties": {
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "required": [
+        "index"
+      ],
+      "type": "object",
+      "title": "dcs_mission_removeArguments"
+    },
+    "name": "dcs_mission_remove",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_mission_removeDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Stop the current mission through the hook; an offline server is already stopped.",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "type": "object",
+      "title": "dcs_mission_stopArguments"
+    },
+    "name": "dcs_mission_stop",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_mission_stopDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Wait for a regex in Logs/file. Return matched=false on timeout; context is 0..50.\n\n        Searches existing lines unless from_end=true. Does not require DCS running.\n        ",
+    "inputSchema": {
+      "properties": {
+        "pattern": {
+          "title": "Pattern",
+          "type": "string"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "timeout": {
+          "default": 45.0,
+          "title": "Timeout",
+          "type": "number"
+        },
+        "file": {
+          "default": "dcs.log",
+          "title": "File",
+          "type": "string"
+        },
+        "context": {
+          "default": 2,
+          "title": "Context",
+          "type": "integer"
+        },
+        "from_end": {
+          "default": false,
+          "title": "From End",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "type": "object",
+      "title": "dcs_wait_logArguments"
+    },
+    "name": "dcs_wait_log",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_wait_logDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Return recorded hook events newer than after_seq (or all held events in the 64-entry ring).",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "after_seq": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After Seq"
+        }
+      },
+      "type": "object",
+      "title": "dcs_eventsArguments"
+    },
+    "name": "dcs_events",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_eventsDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Wait for any named hook event newer than after_seq (defaults to current event_seq), up to timeout seconds (0 < timeout <= 600).",
+    "inputSchema": {
+      "properties": {
+        "until": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Until",
+          "type": "array"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "after_seq": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After Seq"
+        },
+        "timeout": {
+          "default": 30.0,
+          "title": "Timeout",
+          "type": "number"
+        },
+        "restore": {
+          "type": "boolean",
+          "default": false,
+          "description": "Restore minimized client without focusing."
+        }
+      },
+      "required": [
+        "until"
+      ],
+      "type": "object",
+      "title": "dcs_waitArguments"
+    },
+    "name": "dcs_wait",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_waitDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Client: request a multiplayer join, then wait until the MP mission has loaded and the simulation started, so a slot request can follow at once (no wait_log needed). Needs the updated hook and a client at the menu. timeout (default 45 s) includes loading. A disconnect (wrong password, nothing listening) raises at once with its DCS code; retry needs no restart. A second join is refused while one runs; after a timeout a join may still be outstanding, so check logs before retrying. Returns joined, loaded and elapsed seconds.",
+    "inputSchema": {
+      "properties": {
+        "host": {
+          "title": "Host",
+          "type": "string"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "port": {
+          "default": 10308,
+          "title": "Port",
+          "type": "integer"
+        },
+        "password": {
+          "default": "",
+          "title": "Password",
+          "type": "string"
+        },
+        "timeout": {
+          "default": 45.0,
+          "title": "Timeout",
+          "type": "number"
+        }
+      },
+      "required": [
+        "host"
+      ],
+      "type": "object",
+      "title": "dcs_client_joinArguments"
+    },
+    "name": "dcs_client_join",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_client_joinDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Client: disconnect and wait until proved ready to join again in this process.\n\n        Refuses server profiles and disconnected clients. Raises on timeout;\n        transient hook outages while leaving remain retryable. Ends at the\n        multiplayer browser, where DCS itself returns a disconnected client;\n        client_join works from there or from the main menu.\n        ",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "timeout": {
+          "default": 45.0,
+          "title": "Timeout",
+          "type": "number"
+        }
+      },
+      "type": "object",
+      "title": "dcs_client_leaveArguments"
+    },
+    "name": "dcs_client_leave",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_client_leaveDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Server: move exact player name or numeric ID to slot ID, coalition 0..2.\n\n        side=0 and slot=\"\" select spectator. Duplicate names require numeric ID.\n        ",
+    "inputSchema": {
+      "properties": {
+        "player": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Player"
+        },
+        "slot": {
+          "title": "Slot",
+          "type": "string"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "side": {
+          "default": 2,
+          "title": "Side",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "player",
+        "slot"
+      ],
+      "type": "object",
+      "title": "dcs_force_slotArguments"
+    },
+    "name": "dcs_force_slot",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_force_slotDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Client: spawn in MP or press single-player FLY, then verify unit and model time. In MP it waits for a slot, then for the spawn log line and the cockpit load, so a ready result means the cockpit is on screen. Needs the updated hook.",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "timeout": {
+          "default": 45.0,
+          "title": "Timeout",
+          "type": "number"
+        },
+        "role_row": {
+          "default": 0,
+          "title": "Role Row",
+          "type": "integer"
+        },
+        "restore": {
+          "type": "boolean",
+          "default": false,
+          "description": "Restore minimized client without focusing."
+        }
+      },
+      "type": "object",
+      "title": "dcs_start_missionArguments"
+    },
+    "name": "dcs_start_mission",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_start_missionDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Client: hold the F11 camera at position, looking at target or along forward (supply exactly one). Vectors have x/y/z in DCS metres (north/up/east); zero and vertical directions are invalid. zoom_steps is an integer 0..100 and needs an unpaused mission; omitted keeps the zoom. Returns the read-back pose.",
+    "inputSchema": {
+      "properties": {
+        "position": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Position",
+          "type": "object"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        },
+        "forward": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Forward"
+        },
+        "zoom_steps": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zoom Steps"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "restore": {
+          "type": "boolean",
+          "default": false,
+          "description": "Restore minimized client without focusing."
+        }
+      },
+      "required": [
+        "position"
+      ],
+      "type": "object",
+      "title": "dcs_camera_setArguments"
+    },
+    "name": "dcs_camera_set",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_camera_setDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Client: read the current camera pose and whether a hold is active.",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "restore": {
+          "type": "boolean",
+          "default": false,
+          "description": "Restore minimized client without focusing."
+        }
+      },
+      "type": "object",
+      "title": "dcs_camera_getArguments"
+    },
+    "name": "dcs_camera_get",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_camera_getDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Client: clear the camera hold and reset zoom if running; reports paused reset refusal.",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "restore": {
+          "type": "boolean",
+          "default": false,
+          "description": "Restore minimized client without focusing."
+        }
+      },
+      "type": "object",
+      "title": "dcs_camera_releaseArguments"
+    },
+    "name": "dcs_camera_release",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_camera_releaseDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Client: switch camera view (cockpit, external, external-me, flyby, flyby-jump, rear, chase, chase-arcade, fight, fight-ground, ground, ship, lso, map, free, free-jump, static, weapon, weapon-target, traffic) and optional unit (external, ground, ship, static).",
+    "inputSchema": {
+      "properties": {
+        "view": {
+          "title": "View",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "restore": {
+          "type": "boolean",
+          "default": false,
+          "description": "Restore minimized client without focusing."
+        }
+      },
+      "required": [
+        "view"
+      ],
+      "type": "object",
+      "title": "dcs_camera_viewArguments"
+    },
+    "name": "dcs_camera_view",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_camera_viewDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Client: move camera relative to current pose. Orbit views: +yaw orbits right, +pitch orbits up, +distance moves away. F11/cockpit: +yaw/+pitch turn look right/up. Zoom reports steps sent (FOV is not read back).",
+    "inputSchema": {
+      "properties": {
+        "yaw": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Yaw"
+        },
+        "pitch": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pitch"
+        },
+        "zoom": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zoom"
+        },
+        "distance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Distance"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "restore": {
+          "type": "boolean",
+          "default": false,
+          "description": "Restore minimized client without focusing."
+        }
+      },
+      "type": "object",
+      "title": "dcs_camera_moveArguments"
+    },
+    "name": "dcs_camera_move",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_camera_moveDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Single-player client: omit factor to read the model time multiplier; pass factor (0.25, 0.5, 1, 2, 4, ...; 1 resets) to set it. Refused while paused, in MP and on servers.",
+    "inputSchema": {
+      "properties": {
+        "factor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Factor"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "restore": {
+          "type": "boolean",
+          "default": false,
+          "description": "Restore minimized client without focusing."
+        }
+      },
+      "type": "object",
+      "title": "dcs_time_scaleArguments"
+    },
+    "name": "dcs_time_scale",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_time_scaleDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Write a PNG of the selected DCS process's window. Default method='wgc' captures covered windows; method='desktop' requires foreground. Refuses minimized windows unless restore=true or focus=true. Refuses existing paths.",
+    "inputSchema": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "focus": {
+          "default": false,
+          "title": "Focus",
+          "type": "boolean"
+        },
+        "method": {
+          "default": "wgc",
+          "enum": [
+            "wgc",
+            "desktop"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "restore": {
+          "default": false,
+          "title": "Restore",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object",
+      "title": "dcs_screenshotArguments"
+    },
+    "name": "dcs_screenshot",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_screenshotDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Start recording the selected DCS window to MP4/H.264 in a background worker; returns recording id, pid, output, size, fps and encoder once the first frame arrives.",
+    "inputSchema": {
+      "properties": {
+        "output": {
+          "title": "Output",
+          "type": "string"
+        },
+        "fps": {
+          "default": 30,
+          "title": "Fps",
+          "type": "integer"
+        },
+        "max_seconds": {
+          "default": 600,
+          "title": "Max Seconds",
+          "type": "integer"
+        },
+        "restore": {
+          "default": false,
+          "title": "Restore",
+          "type": "boolean"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "required": [
+        "output"
+      ],
+      "type": "object",
+      "title": "dcs_record_startArguments"
+    },
+    "name": "dcs_record_start",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_record_startDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Stop an active DCS window recording, finalize the MP4 and return output, size, duration, frames_written and frames_repeated.",
+    "inputSchema": {
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "type": "object",
+      "title": "dcs_record_stopArguments"
+    },
+    "name": "dcs_record_stop",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_record_stopDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Record the selected DCS window to MP4/H.264 for seconds or until any hook event in until fires (within timeout).",
+    "inputSchema": {
+      "properties": {
+        "output": {
+          "title": "Output",
+          "type": "string"
+        },
+        "seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seconds"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        },
+        "timeout": {
+          "default": 45.0,
+          "title": "Timeout",
+          "type": "number"
+        },
+        "fps": {
+          "default": 30,
+          "title": "Fps",
+          "type": "integer"
+        },
+        "max_seconds": {
+          "default": 600,
+          "title": "Max Seconds",
+          "type": "integer"
+        },
+        "restore": {
+          "default": false,
+          "title": "Restore",
+          "type": "boolean"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "required": [
+        "output"
+      ],
+      "type": "object",
+      "title": "dcs_recordArguments"
+    },
+    "name": "dcs_record",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_recordDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Snapshot all Hooks/ and autoexec.cfg, then install destination-to-source paths.\n\n        Destinations are Scripts/Hooks/NAME or Config/autoexec.cfg. Profile must be\n        stopped. Snapshot persists until dcs_hooks_restore; restart to activate.\n        ",
+    "inputSchema": {
+      "properties": {
+        "files": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Files",
+          "type": "object"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "required": [
+        "files"
+      ],
+      "type": "object",
+      "title": "dcs_hooks_installArguments"
+    },
+    "name": "dcs_hooks_install",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_hooks_installDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Restore and verify original hook/config bytes. Profile must be stopped.",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "type": "object",
+      "title": "dcs_hooks_restoreArguments"
+    },
+    "name": "dcs_hooks_restore",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_hooks_restoreDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Temporarily add a mission to stopped server settings, saving original bytes.",
+    "inputSchema": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object",
+      "title": "dcs_mission_list_addArguments"
+    },
+    "name": "dcs_mission_list_add",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_mission_list_addDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Temporarily remove a one-based mission from stopped server settings.",
+    "inputSchema": {
+      "properties": {
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "required": [
+        "index"
+      ],
+      "type": "object",
+      "title": "dcs_mission_list_removeArguments"
+    },
+    "name": "dcs_mission_list_remove",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_mission_list_removeDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Restore byte-identical server settings after temporary edits; stop first.",
+    "inputSchema": {
+      "properties": {
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "type": "object",
+      "title": "dcs_mission_list_restoreArguments"
+    },
+    "name": "dcs_mission_list_restore",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_mission_list_restoreDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Run profile/operation/args steps on initially stopped profiles and save summary JSON. Operations: start, status, mission, wait_log, client_join, client_leave, force_slot, start_mission, camera, screenshot, hooks_install, set_pause, lua_trial. Always stop clients before servers and restore test hooks/settings. Refuses existing snapshots/output. A failed step aborts later steps; cleanup failures keep recovery snapshots. client_join args may use password_env (a nonempty variable in the MCP server's environment, not the caller's) instead of password; credentials are redacted from reports and errors.",
+    "inputSchema": {
+      "properties": {
+        "steps": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "steps",
+        "path"
+      ],
+      "type": "object",
+      "title": "dcs_scenarioArguments"
+    },
+    "name": "dcs_scenario",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_scenarioDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Run Lua through the hook's lua.exec and return its decoded result.\n\n        Supply exactly one of code and file: the hook reads file itself, so a large\n        script never crosses the socket. state defaults to mission-env and timeout\n        is the seconds to wait for the hook reply.\n        ",
+    "inputSchema": {
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
+        "file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File"
+        },
+        "state": {
+          "default": "mission-env",
+          "title": "State",
+          "type": "string"
+        },
+        "timeout": {
+          "default": 45.0,
+          "title": "Timeout",
+          "type": "number"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "type": "object",
+      "title": "dcs_luaArguments"
+    },
+    "name": "dcs_lua",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_luaDictOutput"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Load a mission unchanged, inject Lua steps through lua.exec while paused, run and report. Server profiles only. steps is an array of {file} or {code} objects in load order; a <mission>.try.json beside the mission adds before and after steps. The run ends at seconds model time, the first script error (stop_on_error, default true), until_grace model seconds after an event named until_event, or a wall deadline of seconds + 150; then the mission is paused, or the server stopped when stop is true. log_start and log_end are byte offsets of the new log window, for moose-mcp sim_log.",
+    "inputSchema": {
+      "properties": {
+        "mission": {
+          "title": "Mission",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "seconds": {
+          "default": 60,
+          "title": "Seconds",
+          "type": "integer"
+        },
+        "until_event": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until Event"
+        },
+        "until_grace": {
+          "default": 5,
+          "title": "Until Grace",
+          "type": "number"
+        },
+        "stop_on_error": {
+          "default": true,
+          "title": "Stop On Error",
+          "type": "boolean"
+        },
+        "event_pattern": {
+          "default": "\\[MMCP\\]",
+          "title": "Event Pattern",
+          "type": "string"
+        },
+        "stop": {
+          "default": false,
+          "title": "Stop",
+          "type": "boolean"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "required": [
+        "mission",
+        "steps"
+      ],
+      "type": "object",
+      "title": "dcs_lua_trialArguments"
+    },
+    "name": "dcs_lua_trial",
+    "outputSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "title": "dcs_lua_trialDictOutput"
+    }
+  }
+]

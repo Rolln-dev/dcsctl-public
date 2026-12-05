@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "runtime.version": "Lua 5.1",
+  "diagnostics.globals": [
+    "DCS",
+    "lfs",
+    "loadstring",
+    "log",
+    "net",
+    "package",
+    "setfenv"
+  ],
+  "diagnostics.disable": [
+    "lowercase-global"
+  ],
+  "workspace.checkThirdParty": false,
+  "workspace.ignoreDir": [
+    "tests"
+  ]
+}

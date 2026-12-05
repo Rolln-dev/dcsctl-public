@@ -1,0 +1,27 @@
+# Copy to config.toml and replace the example paths and both token placeholders.
+# Use a different random token and port for every simultaneously running profile.
+default_profile = "server"
+
+[dcs]
+install = 'C:/Program Files/Eagle Dynamics/DCS World Dedicated Server'
+exe = 'bin/DCS_server.exe'
+saved_games = 'C:/Users/YourName/Saved Games'
+launch_args = ["--norender", "--webgui"]
+high_priority = true
+
+[hook]
+host = "127.0.0.1"
+port = 7790
+token = "REPLACE_WITH_A_RANDOM_SERVER_TOKEN"
+
+[profiles.server]
+kind = "server"
+writedir = "DCS.Server"
+
+[profiles.client]
+kind = "client"
+writedir = "DCS"
+exe = 'C:/Program Files/Eagle Dynamics/DCS World/bin-mt/DCS.exe'
+launch_args = ["--restarted"]
+port = 7791
+token = "REPLACE_WITH_A_DIFFERENT_RANDOM_CLIENT_TOKEN"

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "dcsctl": {
+      "command": "dcsctl-mcp.exe",
+      "args": [
+        "--config",
+        "C:/dcsctl/config.toml"
+      ]
+    }
+  }
+}

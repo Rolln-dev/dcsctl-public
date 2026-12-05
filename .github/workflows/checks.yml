@@ -1,0 +1,20 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check formatting
+        run: cargo fmt --check
+      - name: Check code
+        run: pwsh -File scripts/cargo.ps1 check -p dcsctl --locked --all-targets --message-format short
+      - name: Test
+        run: pwsh -File scripts/cargo.ps1 test -p dcsctl --locked

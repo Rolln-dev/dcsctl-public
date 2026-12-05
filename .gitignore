@@ -1,0 +1,12 @@
+/target/
+/dist/
+config.toml
+config.toml.*
+!config.example.toml
+.env
+.env.*
+*.local.toml
+*.local.json
+.luarc.private.json
+*.log
+*.dcsctl.bak
